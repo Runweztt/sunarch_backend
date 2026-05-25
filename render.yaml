@@ -3,10 +3,8 @@ services:
     name: sunarch-backend
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    startCommand: gunicorn app:app --bind 0.0.0.0:${PORT:-10000} --workers 2 --timeout 60
     envVars:
-      - key: FLASK_ENV
-        value: production
       - key: FLASK_DEBUG
         value: "False"
       - key: SECRET_KEY
